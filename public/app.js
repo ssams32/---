@@ -595,8 +595,8 @@
     sh = Math.max(1, Math.min(vh - sy, Math.round(sh || h)));
 
     ctx.save();
-    // NOTE 2026-12-03: preview stays mirrored via CSS (.camera-viewfinder-frame video),
-    // but the captured photo must NOT be mirrored — print true-to-life.
+    // NOTE 2026-12-03: NO mirror anywhere — preview (CSS) and capture both
+    // show the true image, so background text reads correctly.
     if (video && video.videoWidth > 0 && video.readyState >= 2) {
       ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
     } else {
