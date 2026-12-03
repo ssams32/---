@@ -595,8 +595,8 @@
     sh = Math.max(1, Math.min(vh - sy, Math.round(sh || h)));
 
     ctx.save();
-    ctx.translate(w, 0);
-    ctx.scale(-1, 1); // Natural selfie mirror
+    // NOTE 2026-12-03: preview stays mirrored via CSS (.camera-viewfinder-frame video),
+    // but the captured photo must NOT be mirrored — print true-to-life.
     if (video && video.videoWidth > 0 && video.readyState >= 2) {
       ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
     } else {
